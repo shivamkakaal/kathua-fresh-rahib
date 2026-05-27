@@ -126,6 +126,7 @@ export default function Navbar() {
                                     src={storeLogo || "/logo.png"}
                                     alt="Kathua Fresh"
                                     fill
+                                    sizes="(max-width: 768px) 40px, 48px"
                                     className="object-cover"
                                     priority
                                 />

@@ -1,4 +1,24 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { createClient } from "@/lib/supabase/client";
+
 export default function Footer({ settings }: { settings?: Record<string, string> }) {
+    const [logoUrl, setLogoUrl] = useState<string | null>(settings?.store_logo || null);
+
+    useEffect(() => {
+        if (settings?.store_logo) {
+            setLogoUrl(settings.store_logo);
+        } else {
+            const supabase = createClient();
+            const getLogo = async () => {
+                const { data } = await supabase.from("site_settings").select("value").eq("key", "store_logo").single();
+                if (data?.value) setLogoUrl(data.value);
+            };
+            getLogo();
+        }
+    }, [settings]);
+
     return (
         <footer className="bg-[var(--brand-dark)] text-white mt-48 md:mt-64">
             {/* Main Footer */}
@@ -6,24 +26,26 @@ export default function Footer({ settings }: { settings?: Record<string, string>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-12">
                     {/* Brand Column */}
                     <div className="col-span-2 lg:col-span-1">
-                        {settings?.store_logo ? (
-                            <img src={settings.store_logo} alt="Store Logo" className="h-12 md:h-16 mb-4 object-contain" />
-                        ) : (
-                            <div className="flex items-center gap-2 mb-4">
-                                <span className="text-2xl">🍊</span>
-                                <div className="flex flex-col leading-none">
-                                    <span className="text-lg font-bold tracking-tight">
-                                        KATHUA
-                                    </span>
-                                    <span
-                                        className="text-sm font-semibold italic text-[#4ADE80]"
-                                        style={{ fontFamily: "var(--font-display)" }}
-                                    >
-                                        Fresh
-                                    </span>
-                                </div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white shadow-sm ring-2 ring-white/10 flex-shrink-0">
+                                <img
+                                    src={logoUrl || "/logo.png"}
+                                    alt="Kathua Fresh Logo"
+                                    className="w-full h-full object-cover"
+                                />
                             </div>
-                        )}
+                            <div className="flex flex-col leading-none">
+                                <span className="text-lg font-bold tracking-tight text-white">
+                                    KATHUA
+                                </span>
+                                <span
+                                    className="text-sm font-semibold italic text-[#4ADE80]"
+                                    style={{ fontFamily: "var(--font-display)" }}
+                                >
+                                    Fresh
+                                </span>
+                            </div>
+                        </div>
                         <p className="text-white/60 text-sm leading-relaxed mb-4">
                             Eat Healthy | Live Fresh
                             <br />
