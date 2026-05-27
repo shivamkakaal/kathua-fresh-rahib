@@ -19,22 +19,14 @@ const gradientMap: Record<string, { gradient: string; border: string }> = {
 
 const defaultGradient = { gradient: "from-gray-50 to-gray-100", border: "border-gray-100" };
 
-export default function CategoriesSection() {
+interface CategoriesSectionProps {
+    initialCategories?: Category[];
+}
+
+export default function CategoriesSection({ initialCategories = [] }: CategoriesSectionProps) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.1 });
-    const [categories, setCategories] = useState<Category[]>([]);
-
-    useEffect(() => {
-        const supabase = createClient();
-        supabase
-            .from("categories")
-            .select("*")
-            .eq("is_active", true)
-            .order("sort_order", { ascending: true })
-            .then(({ data }) => {
-                if (data) setCategories(data);
-            });
-    }, []);
+    const [categories] = useState<Category[]>(initialCategories);
 
     return (
         <section

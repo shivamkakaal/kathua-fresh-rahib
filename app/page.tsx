@@ -13,14 +13,18 @@ import Footer from "./components/Footer";
 import WhatsAppFAB from "./components/WhatsAppFAB";
 import BackToTop from "./components/BackToTop";
 import { getSiteSettings, getActiveOffers } from "@/lib/settings";
+import { createClient } from "@/lib/supabase/server";
 
 // Revalidate every 60 seconds so changes from admin panel appear quickly
 export const revalidate = 60;
 
 export default async function Home() {
-  const [settings, offers] = await Promise.all([
+  const supabase = await createClient();
+  const [settings, offers, { data: categories }, { data: bestSellers }] = await Promise.all([
     getSiteSettings(),
     getActiveOffers(),
+    supabase.from("categories").select("*").eq("is_active", true).order("sort_order", { ascending: true }),
+    supabase.from("products").select("*, categories(name)").eq("is_active", true).eq("is_deleted", false).eq("is_bestseller", true).limit(8)
   ]);
 
   return (
@@ -35,10 +39,10 @@ export default async function Home() {
       <AnnouncementBar settings={settings} />
 
       {/* Categories */}
-      <CategoriesSection />
+      <CategoriesSection initialCategories={categories || []} />
 
       {/* Best Sellers */}
-      <BestSellers />
+      <BestSellers initialProducts={(bestSellers || []) as any} />
 
       {/* Special Offers */}
       <OffersSection offers={offers} />

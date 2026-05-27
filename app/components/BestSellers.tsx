@@ -170,24 +170,14 @@ function ProductCard({
     );
 }
 
-export default function BestSellers() {
+interface BestSellersProps {
+    initialProducts?: Product[];
+}
+
+export default function BestSellers({ initialProducts = [] }: BestSellersProps) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.1 });
-    const [products, setProducts] = useState<Product[]>([]);
-
-    useEffect(() => {
-        const supabase = createClient();
-        supabase
-            .from("products")
-            .select("*, categories(name)")
-            .eq("is_active", true)
-            .eq("is_deleted", false)
-            .eq("is_bestseller", true)
-            .limit(8)
-            .then(({ data }) => {
-                if (data) setProducts(data as Product[]);
-            });
-    }, []);
+    const [products] = useState<Product[]>(initialProducts);
 
     return (
         <section

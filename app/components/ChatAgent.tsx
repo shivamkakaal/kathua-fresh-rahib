@@ -14,7 +14,7 @@ export default function ChatAgent() {
   const { 
     messages, 
     sendMessage, 
-    isLoading, 
+    status, 
     error, 
     setMessages 
   } = useChat({
@@ -22,6 +22,8 @@ export default function ChatAgent() {
       api: "/api/chat",
     }),
   });
+
+  const isLoading = status === "submitted" || status === "streaming";
 
   useEffect(() => {
     setIsMounted(true);

@@ -92,6 +92,18 @@ export default function Navbar() {
         };
     }, [mobileOpen]);
 
+    const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        if (href.startsWith("/#") && pathname === "/") {
+            const targetId = href.replace("/#", "");
+            const element = document.getElementById(targetId);
+            if (element) {
+                e.preventDefault();
+                element.scrollIntoView({ behavior: "smooth" });
+                setMobileOpen(false);
+            }
+        }
+    };
+
     return (
         <>
             <motion.nav
@@ -134,6 +146,7 @@ export default function Navbar() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
+                                    onClick={(e) => handleNavLinkClick(e, link.href)}
                                     className={`relative text-sm font-semibold tracking-wide transition-colors duration-300 group ${
                                         scrolled 
                                             ? "text-[#1A1A2E] hover:text-[#16A34A]" 
@@ -288,7 +301,10 @@ export default function Navbar() {
                                     >
                                         <Link
                                             href={link.href}
-                                            onClick={() => setMobileOpen(false)}
+                                            onClick={(e) => {
+                                                handleNavLinkClick(e, link.href);
+                                                setMobileOpen(false);
+                                            }}
                                             className="text-2xl font-bold text-[#1A1A2E] hover:text-[#16A34A] transition-colors flex items-center justify-between group"
                                         >
                                             {link.name}
