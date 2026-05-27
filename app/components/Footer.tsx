@@ -3,9 +3,9 @@ export default function Footer({ settings }: { settings?: Record<string, string>
         <footer className="bg-[var(--brand-dark)] text-white mt-48 md:mt-64">
             {/* Main Footer */}
             <div className="container-custom py-16 md:py-24">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-12">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 lg:gap-12">
                     {/* Brand Column */}
-                    <div>
+                    <div className="col-span-2 lg:col-span-1">
                         {settings?.store_logo ? (
                             <img src={settings.store_logo} alt="Store Logo" className="h-12 md:h-16 mb-4 object-contain" />
                         ) : (
@@ -91,7 +91,7 @@ export default function Footer({ settings }: { settings?: Record<string, string>
                     </div>
 
                     {/* Quick Links */}
-                    <div>
+                    <div className="col-span-1 lg:col-span-1">
                         <h4 className="text-sm font-bold uppercase tracking-wider mb-4 text-white/90">
                             Quick Links
                         </h4>
@@ -117,7 +117,7 @@ export default function Footer({ settings }: { settings?: Record<string, string>
                     </div>
 
                     {/* Categories */}
-                    <div>
+                    <div className="col-span-1 lg:col-span-1">
                         <h4 className="text-sm font-bold uppercase tracking-wider mb-4 text-white/90">
                             Categories
                         </h4>
@@ -145,7 +145,7 @@ export default function Footer({ settings }: { settings?: Record<string, string>
                     </div>
 
                     {/* Contact Info */}
-                    <div>
+                    <div className="col-span-2 lg:col-span-1">
                         <h4 className="text-sm font-bold uppercase tracking-wider mb-4 text-white/90">
                             Contact
                         </h4>
